@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/global/Navbar.astro';
+import Footer from '@/components/global/Footer.astro';
+import CtaSection from '@/components/global/CtaSection.astro';
+import MainBlogSection from '@/components/sections/blog/MainBlogSection.astro';
+import AllBlogsSection from '@/components/sections/blog/AllBlogsSection.astro';
+---
+
+<BaseLayout pageId="68a7ca8af4668cb853afd254" title="Blog - Pixaly" description="Stay updated with the latest on AI image generation: expert tips, industry news, and real-world strategies.">
+  <div class="page-wrapper">
+    <Navbar />
+    <div class="main">
+      <MainBlogSection />
+      <AllBlogsSection />
+      <CtaSection />
+    </div>
+    <Footer />
+  </div>
+</BaseLayout>

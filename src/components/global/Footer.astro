@@ -1,0 +1,50 @@
+---
+import config from '@/config/config.json';
+import menu from '@/config/menu.json';
+import SocialIcon from '@/components/global/SocialIcon.astro';
+import { linkAttrs } from '@/lib/utils';
+
+const link = (url: string, base: string) => linkAttrs(Astro.url.pathname, url, base);
+---
+
+<section class="footer-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="footer-content-block">
+      <div class="footer-main-content">
+        <div data-w-id="046b2230-f936-1dbc-34c1-2ef86a474e61" class="footer-links-wrap">
+          {menu.footer.left.map((item) => (
+            <a {...link(item.url, 'footer-links-block w-inline-block')}>
+              <div class="footer-link-text">{item.name}</div>
+            </a>
+          ))}
+        </div>
+        <div data-w-id="046b2230-f936-1dbc-34c1-2ef86a474e71" class="footer-brand-content">
+          <a {...link('/', 'footer-brand-block w-inline-block')}><img src={config.site.logo} loading="lazy" alt="Pixaly" class="footer-brand-image"></a>
+          <div class="footer-community-block">
+            {config.social.map((item) => (
+              <a href={item.url} target={item.new_tab ? '_blank' : undefined} rel={item.new_tab ? 'noopener' : undefined} aria-label={item.name} class="community-link w-inline-block">
+                <SocialIcon name={item.name} />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div data-w-id="046b2230-f936-1dbc-34c1-2ef86a474e7d" class="footer-links-wrap">
+          {menu.footer.right.map((item) => (
+            <a {...link(item.url, 'footer-links-block w-inline-block')}>
+              <div class="footer-link-text">{item.name}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div class="footer-liner"></div>
+      <div data-w-id="046b2230-f936-1dbc-34c1-2ef86a474e8e" class="footer-bottom-content">
+        {config.footer.credits.map((credit) => (
+          <div class="footer-bottom-text-block">
+            <p class="body-text-default">{credit.label} <a href={credit.url} target="_blank" rel="noopener" class="gradient-span">{credit.name}</a>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

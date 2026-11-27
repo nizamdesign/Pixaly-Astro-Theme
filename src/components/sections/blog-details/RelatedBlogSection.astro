@@ -1,0 +1,41 @@
+---
+import BlogCard from '@/components/blog/BlogCard.astro';
+import EmptyState from '@/components/blog/EmptyState.astro';
+import { getRelatedBlogs } from '@/lib/cms';
+
+interface Props {
+  /** Slug of the post being viewed (left out of the list). */
+  slug: string;
+}
+
+const related = await getRelatedBlogs(Astro.props.slug);
+---
+
+<section class="releated-blog-section">
+  <div class="w-layout-blockcontainer main-container width-less w-container">
+    <div class="releated-blog-content-block">
+      <div class="section-header-block flex-verticle-center">
+        <div class="tag-block">
+          <div class="tag-icon-block"><img src="/images/magicpen.svg" loading="lazy" alt="Magicpen Icon" class="tag-icon"></div>
+          <div class="tag-text">More blogs</div>
+        </div>
+        <div class="header-block">
+          <h2 class="section-header"><span class="span">Related</span> <span class="main-span">blogs</span></h2>
+        </div>
+      </div>
+      <div class="related-blog-cms-wrap w-dyn-list">
+        {related.length > 0 ? (
+          <div role="list" class="related-blog-cms-list w-dyn-items">
+            {related.map((blog) => (
+              <div role="listitem" class="related-blog-cms-item w-dyn-item">
+                <BlogCard blog={blog} wId="2b471a2a-59e1-8afe-15b3-ca8eedbaf1ac" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <EmptyState />
+        )}
+      </div>
+    </div>
+  </div>
+</section>

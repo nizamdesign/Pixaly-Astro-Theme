@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/global/Navbar.astro';
+import Footer from '@/components/global/Footer.astro';
+import CtaSection from '@/components/global/CtaSection.astro';
+import HeroSection from '@/components/sections/home/HeroSection.astro';
+import MarqueeSection from '@/components/sections/home/MarqueeSection.astro';
+import PromptOverviewSection from '@/components/sections/home/PromptOverviewSection.astro';
+import ProcessSection from '@/components/sections/home/ProcessSection.astro';
+import FeatureSection from '@/components/sections/home/FeatureSection.astro';
+import ImageOverviewSection from '@/components/sections/home/ImageOverviewSection.astro';
+import PricingSection from '@/components/sections/home/PricingSection.astro';
+import IntegrateSection from '@/components/sections/home/IntegrateSection.astro';
+---
+
+<BaseLayout pageId="68a49e4ee297ad1856e8eb14">
+  <div class="page-wrapper">
+    <Navbar />
+    <div class="main">
+      <HeroSection />
+      <MarqueeSection />
+      <PromptOverviewSection />
+      <ProcessSection />
+      <FeatureSection />
+      <ImageOverviewSection />
+      <PricingSection />
+      <IntegrateSection />
+      <CtaSection />
+    </div>
+    <Footer />
+  </div>
+</BaseLayout>

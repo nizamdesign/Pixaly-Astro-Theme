@@ -1,0 +1,28 @@
+---
+import type { BlogEntry } from '@/lib/cms';
+
+interface Props {
+  blog: BlogEntry;
+  /** Animation target id: the /blog grid and "Related blogs" each have their own. */
+  wId: string;
+}
+
+const { blog, wId } = Astro.props;
+const href = `/blog/${blog.slug}`;
+---
+
+<div class="blog-card">
+  <div data-w-id={wId} style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="blog-card-content">
+    <a href={href} class="blog-card-image-block w-inline-block"><img src={blog.image?.url} srcset={blog.image?.srcset} sizes="(max-width: 767px) 100vw, (max-width: 991px) 726.625px, 939.15625px" width={blog.image?.width} height={blog.image?.height} loading="lazy" alt={blog.image?.alt || blog.title} class="blog-card-image"></a>
+    <div class="blog-text-content">
+      <a href={href} class="link-header w-inline-block">
+        <div class="text-medium">{blog.title}</div>
+      </a>
+      <div class="blog-info-block">
+        <div class="body-text-small">{blog.authorName}</div>
+        <div class="blog-circle"></div>
+        <div class="body-text-small">{blog.dateLabel}</div>
+      </div>
+    </div>
+  </div>
+</div>

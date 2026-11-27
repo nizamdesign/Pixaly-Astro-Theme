@@ -1,0 +1,27 @@
+{
+  "site": {
+    "title": "Pixaly - AI Image Generator Astro Template",
+    "base_url": "https://pixaly-astro-theme.vercel.app",
+    "lang": "en",
+    "favicon": "/images/favicon.svg",
+    "apple_touch_icon": "/images/webclip.svg",
+    "logo": "/images/Navbar-Brand.svg"
+  },
+  "metadata": {
+    "description": "Pixaly is a premium Astro template for AI image generators, studios, and artists featuring sleek design, Strapi CMS control, and easy AI art showcases.",
+    "og_image": "/images/open_graph.webp",
+    "twitter_card": "summary_large_image"
+  },
+  "footer": {
+    "credits": [
+      { "label": "Design by", "name": "Glimix Studio", "url": "https://glimix.studio" },
+      { "label": "Powered by", "name": "Astro", "url": "https://astro.build" }
+    ]
+  },
+  "social": [
+    { "name": "x", "url": "https://x.com", "new_tab": true },
+    { "name": "facebook", "url": "https://facebook.com", "new_tab": false },
+    { "name": "instagram", "url": "http://instagram.com/", "new_tab": true },
+    { "name": "linkedin", "url": "http://linkedin.com/", "new_tab": true }
+  ]
+}

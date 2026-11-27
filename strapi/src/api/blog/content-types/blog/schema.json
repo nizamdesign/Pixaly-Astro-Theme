@@ -1,0 +1,23 @@
+{
+  "kind": "collectionType",
+  "collectionName": "blogs",
+  "info": {
+    "singularName": "blog",
+    "pluralName": "blogs",
+    "displayName": "Blog",
+    "description": "Blog posts: /blog (featured post and all posts) and /blog/[slug] (post and related posts)."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "authorName": { "type": "string" },
+    "readTime": { "type": "string" },
+    "date": { "type": "date" },
+    "isFeatured": { "type": "boolean", "default": false, "required": true },
+    "content": { "type": "richtext" }
+  }
+}

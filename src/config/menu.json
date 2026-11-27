@@ -1,0 +1,51 @@
+{
+  "main": [
+    { "name": "Home", "url": "/" },
+    { "name": "Features", "url": "/features" },
+    { "name": "Blog", "url": "/blog" }
+  ],
+  "dropdown": {
+    "name": "Pages",
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          { "name": "Home", "url": "/" },
+          { "name": "Features", "url": "/features" },
+          { "name": "Pricing", "url": "/pricing" },
+          { "name": "Contact", "url": "/contact" },
+          { "name": "Blog", "url": "/blog" },
+          { "name": "Blog Details", "url": "/blog/:latest" }
+        ]
+      },
+      {
+        "title": "Utility ",
+        "links": [
+          { "name": "License", "url": "/utilities/license" },
+          { "name": "Changelog", "url": "/utilities/changelog" },
+          { "name": "401", "url": "/401" },
+          { "name": "404", "url": "/404" }
+        ]
+      }
+    ]
+  },
+  "after_dropdown": [{ "name": "Pricing", "url": "/pricing" }],
+  "menu_button": { "name": "Sign up", "url": "/contact" },
+  "button": { "name": "Contact us", "url": "/contact" },
+  "footer": {
+    "left": [
+      { "name": "Home", "url": "/" },
+      { "name": "Feature", "url": "/features" },
+      { "name": "Pricing", "url": "/pricing" },
+      { "name": "Blog", "url": "/blog" },
+      { "name": "Contact", "url": "/contact" }
+    ],
+    "right": [
+      { "name": "Style guide", "url": "/utilities/style-guide" },
+      { "name": "Changelog", "url": "/utilities/changelog" },
+      { "name": "License", "url": "/utilities/license" },
+      { "name": "404", "url": "/404" },
+      { "name": "401", "url": "/401" }
+    ]
+  }
+}

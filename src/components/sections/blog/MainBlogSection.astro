@@ -1,0 +1,54 @@
+---
+import EmptyState from '@/components/blog/EmptyState.astro';
+import { getFeaturedBlogs } from '@/lib/cms';
+
+const featured = await getFeaturedBlogs();
+---
+
+<section class="main-blog-section">
+  <div class="section-glow">
+    <div class="primary-glow"></div>
+  </div>
+  <div class="w-layout-blockcontainer main-container width-less w-container">
+    <div class="main-blog-content">
+      <div class="section-header-block flex-verticle-center">
+        <div class="header-block">
+          <h1 class="display-header"><span class="span">Pixaly</span> <span class="main-span">Insights</span></h1>
+        </div>
+        <div data-w-id="a06ea4db-3da9-b5e2-b1bb-132238d4ea41" style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="summary-block top-20px width-730px">
+          <p class="body-text-default opacity-70">Stay updated with the latest on AI, chatbots, and SaaS innovation. Our blog brings you expert tips, industry news, and real-world strategies to help you grow and automate smarter.</p>
+        </div>
+      </div>
+      <div class="feature-cms-wrapper w-dyn-list">
+        {featured.length > 0 ? (
+          <div role="list" class="feature-cms-list w-dyn-items">
+            {featured.map((blog) => (
+              <div role="listitem" class="feature-cms-list-item w-dyn-item">
+                <div data-w-id="92a2dee7-9905-8cff-1bb3-ad9fec5378ba" style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="feature-blog-card">
+                  <div class="feature-blog-card-content">
+                    <a href={`/blog/${blog.slug}`} class="feature-blog-image-block w-inline-block"><img src={blog.image?.url} srcset={blog.image?.srcset} sizes="(max-width: 767px) 100vw, (max-width: 991px) 95vw, 939.3229370117188px" width={blog.image?.width} height={blog.image?.height} loading="lazy" alt={blog.image?.alt || blog.title} class="feautre-blog-image"></a>
+                    <div class="feature-blog-main-content">
+                      <div class="tag-block no-icon">
+                        <div class="body-text-small">Featured</div>
+                      </div>
+                      <a data-w-id="0260785d-11ba-f168-f7e6-f5c3ceac8e0e" style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" href={`/blog/${blog.slug}`} class="link-header w-inline-block">
+                        <div class="large-text">{blog.title}</div>
+                      </a>
+                      <div data-w-id="28603a51-cfbd-4cca-735e-5623dcad2ad4" style="-webkit-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="feature-card-info-block">
+                        <div class="body-text-default">{blog.authorName}</div>
+                        <div class="blog-circle"></div>
+                        <div class="body-text-default">{blog.dateLabel}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <EmptyState />
+        )}
+      </div>
+    </div>
+  </div>
+</section>

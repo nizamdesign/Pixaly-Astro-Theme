@@ -1,0 +1,46 @@
+---
+import type { BlogEntry } from '@/lib/cms';
+
+interface Props {
+  blog: BlogEntry;
+}
+
+const { blog } = Astro.props;
+---
+
+<section class="blog-details-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="blog-details-content-block relative">
+      <div class="section-header-block">
+        <div class="header-block">
+          <h1 class="display-header">{blog.title}</h1>
+        </div>
+      </div>
+      <div class="blog-overview-block">
+        <div data-w-id="9dcbf3d9-c960-abfb-4fb4-a8c035f18e31" style="-webkit-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="blog-image-block"><img src={blog.image?.url} srcset={blog.image?.srcset} sizes="(max-width: 767px) 100vw, (max-width: 991px) 726.625px, 939.15625px" width={blog.image?.width} height={blog.image?.height} loading="lazy" alt={blog.image?.alt || blog.title} class="blog-image"></div>
+        <div data-w-id="a8c65895-aee1-8baa-cc0b-c4018dff8648" style="-webkit-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="blog-overview-card-block">
+          <div class="blog-overview-card-content">
+            <div class="blog-overview-item">
+              <div class="body-text-default opacity-70">Author:</div>
+              <div class="text-extra-small">{blog.authorName}</div>
+            </div>
+            <div class="blog-overview-item">
+              <div class="body-text-default opacity-70">Published:</div>
+              <div class="text-extra-small">{blog.dateLabel}</div>
+            </div>
+            <div class="blog-overview-item">
+              <div class="body-text-default opacity-70">Reading Time:</div>
+              <div class="text-extra-small">{blog.readTime}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="blog-rich-text-wrap">
+        <div data-w-id="8acbeef1-daf0-8594-9c57-0b5ee86b5be0" style="-webkit-transform:translate3d(0, 5%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 5%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 5%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 5%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="blog-rich-text w-richtext" set:html={blog.contentHtml}></div>
+      </div>
+    </div>
+  </div>
+  <div class="section-glow">
+    <div class="primary-glow"></div>
+  </div>
+</section>

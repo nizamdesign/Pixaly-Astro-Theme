@@ -1,0 +1,77 @@
+---
+import config from '@/config/config.json';
+import menu from '@/config/menu.json';
+import { getBlogs } from '@/lib/cms';
+import { linkAttrs } from '@/lib/utils';
+
+// "/blog/:latest" in menu.json points at the newest published blog post.
+const latestBlog = (await getBlogs())[0];
+const resolve = (url: string) => (url === '/blog/:latest' ? (latestBlog ? `/blog/${latestBlog.slug}` : '/blog') : url);
+const link = (url: string, base: string) => linkAttrs(Astro.url.pathname, resolve(url), base);
+const home = menu.main[0]?.url ?? '/';
+---
+
+<div class="navbar-wrap">
+  <div data-w-id="c9fcd840-ad80-5145-db53-d9372c76f85f" data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="navbar w-nav">
+    <div class="main-container w-container">
+      <div class="navbar-block">
+        <a {...link(home, 'navbar-brand-block w-nav-brand')}><img src={config.site.logo} loading="lazy" alt="Pixaly"></a>
+        <nav role="navigation" class="navbar-menu-block w-nav-menu">
+          <div class="navbar-menu-content">
+            {menu.main.map((item) => (
+              <a {...link(item.url, 'navbar-link-block w-inline-block')}>
+                <div class="navbar-link-text">{item.name}</div>
+                <div class="navbar-link-liner"></div>
+              </a>
+            ))}
+            <div data-hover="false" data-delay="800" data-w-id="c9fcd840-ad80-5145-db53-d9372c76f872" class="navbar-dropdown-block w-dropdown">
+              <div class="navbar-dropdown-toggle w-dropdown-toggle">
+                <div>{menu.dropdown.name}</div><img src="/images/Dropdown-Arrow.svg" loading="lazy" alt="" class="dropdown-arrow">
+              </div>
+              <nav class="navbar-dropdown-wrap w-dropdown-list">
+                <div class="navbar-dropdown-menu">
+                  <div class="navbar-dropdown-menu-content">
+                    {menu.dropdown.groups.map((group) => (
+                      <div class="dropdown-menu-item">
+                        <div class="text-small">{group.title}</div>
+                        <div class="dropdown-links-wrap">
+                          {group.links.map((item) => (
+                            <a {...link(item.url, 'dropdown-link w-inline-block')}>
+                              <div class="dropdown-link-text">{item.name}</div>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </nav>
+            </div>
+            {menu.after_dropdown.map((item) => (
+              <a {...link(item.url, 'navbar-link-block w-inline-block')}>
+                <div class="navbar-link-text">{item.name}</div>
+                <div class="navbar-link-liner"></div>
+              </a>
+            ))}
+            <a {...link(menu.menu_button.url, 'primary-button is-menu w-inline-block')}>
+              <div class="button-text">{menu.menu_button.name}</div>
+            </a>
+          </div>
+        </nav>
+        <div class="navbar-buttons-block">
+          <a {...link(menu.button.url, 'primary-button is-nav w-inline-block')}>
+            <div class="button-text">{menu.button.name}</div>
+          </a>
+          <div class="menu-button w-nav-button" aria-label="Open menu">
+            <div class="menu-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 39 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 2.03711H30.5185" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+                <path d="M2 15H37" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+                <path d="M2 27.9631H30.5185" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+              </svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="navbar-spcaer"></div>
+</div>

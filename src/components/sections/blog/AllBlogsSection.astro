@@ -1,0 +1,36 @@
+---
+import BlogCard from '@/components/blog/BlogCard.astro';
+import EmptyState from '@/components/blog/EmptyState.astro';
+import { getUnfeaturedBlogs } from '@/lib/cms';
+
+const blogs = await getUnfeaturedBlogs();
+---
+
+<section class="all-blogs-section">
+  <div class="w-layout-blockcontainer main-container width-small w-container">
+    <div class="al-blogs-content-block">
+      <div class="section-header-block flex-verticle-center">
+        <div class="tag-block">
+          <div class="tag-icon-block"><img src="/images/magicpen.svg" loading="lazy" alt="Magicpen Icon" class="tag-icon"></div>
+          <div class="tag-text">All Blogs</div>
+        </div>
+        <div class="header-block">
+          <h2 class="section-header">Our all <span class="main-span">blogs</span></h2>
+        </div>
+      </div>
+      <div class="all-blogs-cms-wrap w-dyn-list">
+        {blogs.length > 0 ? (
+          <div role="list" class="all-blogs-list-block w-dyn-items">
+            {blogs.map((blog) => (
+              <div role="listitem" class="all-blogs-list-item w-dyn-item">
+                <BlogCard blog={blog} wId="d129a94a-b8c2-8758-3ce4-a89882593c33" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <EmptyState />
+        )}
+      </div>
+    </div>
+  </div>
+</section>

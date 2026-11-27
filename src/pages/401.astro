@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/global/Navbar.astro';
+import ProtectedPage from '@/components/sections/protected/ProtectedPage.astro';
+---
+
+<BaseLayout pageId="68a909f6c6d1111144cfc1b5" title="Protected page" description="This page is password protected." noindex>
+  <div class="utility-page-wrap">
+    <Navbar />
+    <ProtectedPage />
+  </div>
+</BaseLayout>
